@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="icon.svg?v=4" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=4" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=4"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
+<link rel="icon" href="icon.svg?v=6" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=6" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=6"><link rel="manifest" href="manifest.webmanifest?v=6"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7385;--bd:#e4e7ef;--ac:#4f7cff;--bad:#e5484d;--ok:#10b981;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1c1f28;--tx:#eceef4;--mu:#9099ad;--bd:#2a2e3a;color-scheme:dark}}
@@ -47,7 +47,27 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
 .warn{background:#fff4e5;color:#8a5300;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
 .hide{display:none}.tw{overflow-x:auto}
-@media(max-width:520px){.big{grid-column:1/-1}}
+@media(max-width:520px){
+.big{grid-column:1/-1}
+.top{flex-wrap:nowrap;align-items:center}
+.top>.ctl{margin-left:auto;justify-content:flex-end;gap:6px;flex:none}
+.ctl #mo{height:38px;padding:0 9px;font-size:13px}
+.ctl .sw{width:44px;height:26px}
+.ctl .sw span{width:20px;height:20px}
+.ctl .sw[aria-checked="true"] span{transform:translateX(18px)}
+.gear{width:38px;height:38px}
+.hourly-stat{display:none}
+/* Keep navigation tabs readable on narrow phone screens. */
+.tabs{gap:3px;padding:3px;margin-bottom:12px}
+.tabs button{min-width:0;padding:9px 4px;font-size:13px;white-space:nowrap;line-height:1.25}
+/* Prevent expense category chips and amounts from colliding. */
+.row{align-items:flex-start;gap:8px}
+.row>div:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.row>div:last-child{flex:none;white-space:nowrap;gap:4px}
+.chip{display:inline-block;margin:4px 0 0 0;max-width:100%;white-space:normal;vertical-align:middle}
+.row button{flex:none}
+}
+
 </style></head><body><div class="w">
 <div class="top"><div><h1>💰 My Envelope Budget</h1><div class="sub">Needs · Wants · Savings · Investments</div></div>
 <div class="ctl"><div><button class="b g" id="mo" aria-haspopup="dialog"></button><div id="cal" class="cal hide" role="dialog" aria-label="Calendar"></div></div><button class="sw" id="th" role="switch" aria-checked="false" aria-label="Dark mode"><span></span></button><button class="gear" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
@@ -94,7 +114,7 @@ function over(){
  const tS=Object.values(gs).reduce((a,b)=>a+b,0),left=p.net-tS;
  const alloc=C.filter(c=>c.g==='needs').reduce((a,c)=>a+S.b[c.k],0);
  let h=`<div class="grid" style="margin-bottom:14px">
- <div class="card stat"><div class="l">Hourly</div><div class="v">${m$(S.wage)}</div><div class="s">${S.hours} hrs/week</div></div>
+ <div class="card stat hourly-stat"><div class="l">Hourly</div><div class="v">${m$(S.wage)}</div><div class="s">${S.hours} hrs/week</div></div>
  <div class="card stat"><div class="l">Biweekly gross</div><div class="v">${m$(p.bi)}</div><div class="s">Net ≈ ${m$(p.nb)}</div></div>
  <div class="card stat"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
  <div class="card stat big"><div class="ic">${left<0?'⚠️':'💵'}</div><div class="tx"><div class="l">Left this month</div><div class="v ${left<0?'bad':'ok'}">${m$(left)}</div></div><div class="s used">${m$(tS)} used</div></div></div>
@@ -196,5 +216,5 @@ let TH=null;try{TH=localStorage.getItem('envtheme')}catch(e){}
 theme(TH);
 $('#th').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('envtheme',n)}catch(e){}theme(n)};
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=4").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=6").catch(()=>{});
 </script></body></html>
