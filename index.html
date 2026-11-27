@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="icon.svg?v=3" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=3"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
+<link rel="icon" href="icon.svg?v=4" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=4" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=4"><link rel="manifest" href="manifest.webmanifest?v=4"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7385;--bd:#e4e7ef;--ac:#4f7cff;--bad:#e5484d;--ok:#10b981;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1c1f28;--tx:#eceef4;--mu:#9099ad;--bd:#2a2e3a;color-scheme:dark}}
@@ -28,7 +28,7 @@ h1{font-size:22px;margin:4px 0 2px}h2{font-size:16px;margin:0 0 10px}
 .cg .today{background:var(--ac);color:#fff;font-weight:700}.cg .sel:not(.today){outline:2px solid var(--ac)}
 .cg .d i{position:absolute;bottom:4px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--ok)}.cg .today i{background:#fff}
 .sw{display:block;width:48px;height:28px;margin-bottom:5px;padding:2px;border-radius:20px;border:1px solid var(--bd);background:var(--bd);cursor:pointer;transition:background .2s}.sw span{display:block;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .2s}.sw[aria-checked="true"]{background:var(--ac);border-color:var(--ac)}.sw[aria-checked="true"] span{transform:translateX(20px)}
-.big{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 24px;border-width:2px}.big .ic{font-size:52px;line-height:1}.big .tx{flex:1;min-width:160px}.big .v{font-size:44px;line-height:1.1}.big .s.used{font-size:20px;font-weight:700;color:var(--bad)}
+.big{grid-column:span 2;display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 24px;border-width:2px}.big .ic{font-size:52px;line-height:1}.big .tx{flex:1;min-width:160px}.big .v{font-size:44px;line-height:1.1}.big .s.used{font-size:20px;font-weight:700;color:var(--bad)}
 .stat .l{color:var(--mu);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 .stat .v{font-size:22px;font-weight:700}.stat .s{color:var(--mu);font-size:12px}
 .env{margin:12px 0}.env .r{display:flex;justify-content:space-between;gap:8px;font-size:14px}
@@ -47,6 +47,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
 .warn{background:#fff4e5;color:#8a5300;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
 .hide{display:none}.tw{overflow-x:auto}
+@media(max-width:520px){.big{grid-column:1/-1}}
 </style></head><body><div class="w">
 <div class="top"><div><h1>💰 My Envelope Budget</h1><div class="sub">Needs · Wants · Savings · Investments</div></div>
 <div class="ctl"><div><button class="b g" id="mo" aria-haspopup="dialog"></button><div id="cal" class="cal hide" role="dialog" aria-label="Calendar"></div></div><button class="sw" id="th" role="switch" aria-checked="false" aria-label="Dark mode"><span></span></button><button class="gear" id="gear" aria-label="Settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div></div>
@@ -97,7 +98,7 @@ function over(){
  <div class="card stat"><div class="l">Biweekly gross</div><div class="v">${m$(p.bi)}</div><div class="s">Net ≈ ${m$(p.nb)}</div></div>
  <div class="card stat"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
  <div class="card stat big"><div class="ic">${left<0?'⚠️':'💵'}</div><div class="tx"><div class="l">Left this month</div><div class="v ${left<0?'bad':'ok'}">${m$(left)}</div></div><div class="s used">${m$(tS)} used</div></div></div>
- <div class="card"><h2>Where each paycheque goes</h2>${(()=>{const ps=[['Income tax',p.tx,'#5b6275'],['CPP',p.cpp,'#8a91a3'],['EI',p.ei,'#b3b8c6'],['Other deductions',p.ded,'#d6d9e2'],['Take-home',p.net*12,'var(--ac)']].filter(x=>x[1]>0),T=ps.reduce((a,x)=>a+x[1],0)||1;return`<div style="display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px">${ps.map(x=>`<i style="width:${x[1]/T*100}%;background:${x[2]}"></i>`).join('')}</div><div class="leg">${ps.map(x=>`<span><span class="dot" style="background:${x[2]}"></span>${x[0]} ${m$(x[1]/26)}`+'</span>').join('')}</div>`})()}<div class="sub" style="margin-top:8px">Per biweekly paycheque (gross ${m$(p.bi)}), based on ${p.est?'your pay stub amounts where entered, estimates for the rest':'estimates'}.</div></div>
+ <div class="card"><h2>Where each paycheque goes</h2>${(()=>{const ps=[['Income tax',p.tx,'#5b6275'],['CPP',p.cpp,'#f97316'],['EI',p.ei,'#eab308'],['Other deductions',p.ded,'#d6d9e2'],['Take-home',p.net*12,'#10b981']].filter(x=>x[1]>0),T=ps.reduce((a,x)=>a+x[1],0)||1;return`<div style="display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px">${ps.map(x=>`<i style="width:${x[1]/T*100}%;background:${x[2]}"></i>`).join('')}</div><div class="leg">${ps.map(x=>`<span><span class="dot" style="background:${x[2]}"></span>${x[0]} ${m$(x[1]/26)}`+'</span>').join('')}</div>`})()}<div class="sub" style="margin-top:8px">Per biweekly paycheque (gross ${m$(p.bi)}), based on ${p.est?'your pay stub amounts where entered, estimates for the rest':'estimates'}.</div></div>
  <div class="card"><h2>Envelopes</h2>`;
  for(const g in G){const b=gb[g];h+=`<div class="env"><div class="r"><b><span class="dot" style="background:${G[g].c}"></span>${G[g].n} · ${S.pct[g]}%</b><span class="${gs[g]>b?'bad':''}">${m$(gs[g])} / ${m$(b)}</span></div>${bar(gs[g],b,G[g].c)}`;
   if(g==='needs'){h+=`<div style="margin:8px 0 0 14px">`;C.filter(c=>c.g==='needs').forEach(c=>{h+=`<div class="env" style="margin:8px 0"><div class="r"><span class="sub">${c.n}</span><span class="sub ${sp[c.k]>S.b[c.k]?'bad':''}">${m$(sp[c.k])} / ${m$(S.b[c.k])}</span></div>${bar(sp[c.k],S.b[c.k],SH[c.k])}</div>`});h+=`</div>`;
@@ -195,5 +196,5 @@ let TH=null;try{TH=localStorage.getItem('envtheme')}catch(e){}
 theme(TH);
 $('#th').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('envtheme',n)}catch(e){}theme(n)};
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=4").catch(()=>{});
 </script></body></html>
