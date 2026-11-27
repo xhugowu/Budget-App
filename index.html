@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
+<link rel="icon" href="icon.svg?v=3" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=3" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=3"><link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7385;--bd:#e4e7ef;--ac:#4f7cff;--bad:#e5484d;--ok:#10b981;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1c1f28;--tx:#eceef4;--mu:#9099ad;--bd:#2a2e3a;color-scheme:dark}}
@@ -195,5 +195,5 @@ let TH=null;try{TH=localStorage.getItem('envtheme')}catch(e){}
 theme(TH);
 $('#th').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('envtheme',n)}catch(e){}theme(n)};
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=3").catch(()=>{});
 </script></body></html>
