@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="icon.svg?v=6" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=6" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=6"><link rel="manifest" href="manifest.webmanifest?v=6"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
+<link rel="icon" href="icon.svg?v=7" type="image/svg+xml" sizes="any"><link rel="icon" href="icon-192.png?v=7" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="icon-180.png?v=7"><link rel="manifest" href="manifest.webmanifest?v=7"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7385;--bd:#e4e7ef;--ac:#4f7cff;--bad:#e5484d;--ok:#10b981;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1c1f28;--tx:#eceef4;--mu:#9099ad;--bd:#2a2e3a;color-scheme:dark}}
@@ -66,6 +66,22 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
 .row>div:last-child{flex:none;white-space:nowrap;gap:4px}
 .chip{display:inline-block;margin:4px 0 0 0;max-width:100%;white-space:normal;vertical-align:middle}
 .row button{flex:none}
+/* Phone header: month picker sits above the theme and settings controls. */
+.top{align-items:flex-start}
+.top>.ctl{display:grid;grid-template-columns:38px 38px;grid-template-rows:auto 38px;gap:6px;align-items:center}
+.ctl>div:first-child{grid-column:1/-1;justify-self:end}
+.ctl #mo{width:auto}
+/* Expense rows keep the description/category separate from the amount/actions. */
+.expense-row{align-items:center;gap:10px}
+.expense-row>div:first-child{flex:1;min-width:0}
+.expense-row>div:first-child>b{display:block;overflow-wrap:anywhere}
+.expense-row .chip{display:table;margin:4px 0 0;max-width:100%;white-space:normal}
+.expense-row>div:last-child{flex:none;white-space:nowrap;gap:4px}
+.expense-row>div:last-child>b{font-size:14px}
+/* Calendar summary: monthly total spans the full first row. */
+.calendar-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+.calendar-total{grid-column:1/-1}
+.calendar-total .v{font-size:36px;color:var(--bad)}
 }
 
 </style></head><body><div class="w">
@@ -141,7 +157,7 @@ function exp(){
  <div style="margin-top:10px"><button class="b g" id="fixed">＋ Log my fixed bills for this month</button></div></div>
  <div class="card"><h2>${mo} expenses · ${m$(t)}</h2>`;
  if(!list.length)h+=`<div class="sub">Nothing logged yet for this month.</div>`;
- list.forEach(e=>{const c=C.find(x=>x.k===e.c);h+=`<div class="row"><div><b>${esc(e.n)}</b><span class="chip" style="background:${G[c.g].c}">${c.n}</span><div class="sub">${e.d}</div></div><div><b>${m$(e.a)}</b> <button data-del="${e.id}" aria-label="Delete">${IX}</button></div></div>`});
+ list.forEach(e=>{const c=C.find(x=>x.k===e.c);h+=`<div class="row expense-row"><div><b>${esc(e.n)}</b><span class="chip" style="background:${G[c.g].c}">${c.n}</span><div class="sub">${e.d}</div></div><div><b>${m$(e.a)}</b><button data-del="${e.id}" aria-label="Delete">${IX}</button></div></div>`});
  return h+`</div>`}
 function set(){
  const p=P();
@@ -187,7 +203,7 @@ function calv(){
  let c='';for(let i=0;i<f;i++)c+='<span></span>';
  for(let d=1;d<=n;d++){const k=mo+'-'+String(d).padStart(2,'0'),a=tot[k]||0;
   c+=`<button class="cd${k===t?' now':''}${k===selD?' pick':''}" data-cd="${k}" style="${a?`background:color-mix(in srgb,var(--ac) ${Math.round(12+50*a/mx)}%,var(--card))`:''}"><b>${d}</b><span>${a?sh(a):''}</span></button>`}
- let h=`<div class="grid" style="margin-bottom:14px"><div class="card stat"><div class="l">Spent this month</div><div class="v">${m$(sum)}</div></div><div class="card stat"><div class="l">Daily average</div><div class="v">${m$(sum/days)}</div></div><div class="card stat"><div class="l">Biggest day</div><div class="v">${top?m$(top[1]):'$0.00'}</div><div class="s">${top?top[0]:'No spending yet'}</div></div></div>
+ let h=`<div class="grid calendar-summary" style="margin-bottom:14px"><div class="card stat calendar-total"><div class="l">Spent this month</div><div class="v">${m$(sum)}</div></div><div class="card stat"><div class="l">Biggest day</div><div class="v">${top?m$(top[1]):'$0.00'}</div><div class="s">${top?top[0]:'No spending yet'}</div></div><div class="card stat"><div class="l">Daily average</div><div class="v">${m$(sum/days)}</div></div></div>
  <div class="card"><div class="ch"><button data-cnav="-1" aria-label="Previous month">${IL}</button><h2 style="margin:0">${mlabel()}</h2><button data-cnav="1" aria-label="Next month">${IR}</button></div><div class="cw">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg l">${c}</div><div class="sub" style="margin-top:8px">Each day shows what you spent. Darker blue means more spending. Today is outlined.</div></div>`;
  if(selD&&selD.startsWith(mo)){const L=S.ex.filter(e=>e.d===selD),dt=new Date(y,m-1,+selD.slice(8)).toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'});
   h+=`<div class="card"><h2>${dt} · ${m$(L.reduce((a,e)=>a+e.a,0))}</h2>`;
@@ -216,5 +232,5 @@ let TH=null;try{TH=localStorage.getItem('envtheme')}catch(e){}
 theme(TH);
 $('#th').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('envtheme',n)}catch(e){}theme(n)};
 render();
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=6").catch(()=>{});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=7").catch(()=>{});
 </script></body></html>
