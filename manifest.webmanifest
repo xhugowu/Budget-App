@@ -1,1 +1,1 @@
-{"name":"My Envelope Budget","short_name":"Budget","start_url":"./","display":"standalone","background_color":"#f5f6fa","theme_color":"#4f7cff","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]}
+{"name":"My Envelope Budget","short_name":"Budget","start_url":"./","display":"standalone","background_color":"#f5f6fa","theme_color":"#f5f6fa","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}

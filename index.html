@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon.svg"><meta name="theme-color" content="#4f7cff"><title>My Envelope Budget</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#12141a" media="(prefers-color-scheme: dark)"><title>My Envelope Budget</title>
 <style>
 :root{--bg:#f5f6fa;--card:#fff;--tx:#1b1f2a;--mu:#6b7385;--bd:#e4e7ef;--ac:#4f7cff;--bad:#e5484d;--ok:#10b981;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141a;--card:#1c1f28;--tx:#eceef4;--mu:#9099ad;--bd:#2a2e3a;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#12141a;--card:#1c1f28;--tx:#eceef4;--mu:#9099ad;--bd:#2a2e3a;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}button,input,select{font-family:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .w{max-width:960px;margin:0 auto;padding:16px}
 h1{font-size:22px;margin:4px 0 2px}h2{font-size:16px;margin:0 0 10px}
@@ -22,7 +22,7 @@ h1{font-size:22px;margin:4px 0 2px}h2{font-size:16px;margin:0 0 10px}
 .gear{width:40px;height:40px;display:grid;place-items:center;padding:0;border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:10px;cursor:pointer;flex:none}.gear.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .cg.l{gap:4px}.cd{border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);min-height:62px;padding:6px 2px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0}.cd b{font-size:13px}.cd span{font-size:11px;font-weight:700}.cd.now{border:2px solid var(--ac)}.cd.now b{color:var(--ac)}.cd.pick{outline:2px solid var(--tx);outline-offset:1px}
 .cal{position:absolute;z-index:20;right:0;top:100%;margin-top:6px;width:304px;max-width:calc(100vw - 32px);background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:12px;box-shadow:0 10px 30px #0004}
-.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch button{border:0;background:var(--bg);color:var(--tx);width:34px;height:34px;border-radius:10px;font-size:20px;cursor:pointer}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ch button{display:grid;place-items:center;padding:0;border:0;background:var(--bg);color:var(--tx);width:34px;height:34px;border-radius:10px;font-size:20px;cursor:pointer}
 .cw,.cg{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px}.cw{color:var(--mu);font-size:12px;margin-bottom:4px}
 .cg .d{position:relative;border:0;background:none;color:var(--tx);height:38px;border-radius:10px;font:inherit;cursor:pointer}.cg .d:hover{background:var(--bg)}
 .cg .today{background:var(--ac);color:#fff;font-weight:700}.cg .sel:not(.today){outline:2px solid var(--ac)}
@@ -42,7 +42,7 @@ button.b.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
 label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
 .f{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-items:end}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
-.row:last-child{border:0}.row button{background:none;border:0;color:var(--mu);cursor:pointer;font-size:18px}
+.row:last-child{border:0}.row button{display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:8px;background:none;border:0;color:var(--mu);cursor:pointer}.row button:hover{background:var(--bg)}.row>div:last-child{display:flex;align-items:center;gap:6px}
 .chip{font-size:11px;padding:2px 8px;border-radius:20px;color:#fff;margin-left:6px}
 .warn{background:#fff4e5;color:#8a5300;border-radius:10px;padding:8px 10px;font-size:13px;margin-top:8px}
 .leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
@@ -56,7 +56,7 @@ label{font-size:12px;color:var(--mu);display:block;margin-bottom:3px}
 const G={needs:{n:'Needs',c:'#4f7cff'},wants:{n:'Wants',c:'#f59e0b'},savings:{n:'Savings',c:'#10b981'},inv:{n:'Investments',c:'#a855f7'}};
 const C=[{k:'rent',n:'Rent',g:'needs',fx:1},{k:'groc',n:'Groceries',g:'needs'},{k:'trans',n:'Transportation',g:'needs',fx:1},{k:'phone',n:'Phone bill',g:'needs',fx:1},{k:'other',n:'Other essentials',g:'needs'},{k:'family',n:'Family',g:'needs',fx:1},{k:'wants',n:'Wants',g:'wants'},{k:'savings',n:'Savings',g:'savings'},{k:'inv',n:'Investments',g:'inv'}];
 const SH={needs:'#4f7cff',rent:'#4f7cff',groc:'#6f93ff',trans:'#3a63d8',phone:'#8aa8ff',other:'#2f4fb0',family:'#9db6ff'};
-const DEF={wage:30,hours:35,ded:0,manual:'',pct:{needs:60,wants:15,savings:10,inv:15},b:{rent:800,groc:280,trans:120,phone:35,other:100,family:1000},ex:[]};
+const DEF={wage:30,hours:35,ded:0,manual:'',act:{tax:'',cpp:'',ei:''},pct:{needs:60,wants:15,savings:10,inv:15},b:{rent:800,groc:280,trans:120,phone:35,other:100,family:1000},ex:[]};
 let S=load(),tab='over',selD=null,tdy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},mo=tdy().slice(0,7);
 function load(){try{const d=JSON.parse(localStorage.getItem('envbudget')||'null');if(d)return{...DEF,...d,pct:{...DEF.pct,...d.pct},b:{...DEF.b,...d.b}}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
 function save(){try{localStorage.setItem('envbudget',JSON.stringify(S))}catch(e){}}
@@ -66,12 +66,13 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&qu
 function prog(i,br){let t=0,p=0;for(const[l,r]of br){if(i>p)t+=(Math.min(i,l)-p)*r;p=l}return t}
 function pay(){
  const bi=S.wage*S.hours*2,an=S.wage*S.hours*52;
- const fed=Math.max(0,prog(an,[[57375,.14],[114750,.205],[177882,.26],[253414,.29],[1e12,.33]])-.14*16129);
- const bc=Math.max(0,prog(an,[[49279,.0506],[98560,.077],[113158,.105],[137407,.1229],[186306,.147],[259829,.168],[1e12,.205]])-.0506*12932);
+ const cb=Math.max(0,Math.min(an,74600)-3500),enh=cb*.01+Math.max(0,Math.min(an,85000)-74600)*.04,base=cb*.0495,ei0=Math.min(an,68900)*.0163,ti=an-enh;
+ const fed=Math.max(0,prog(ti,[[58523,.14],[117045,.205],[181440,.26],[258482,.29],[1e12,.33]])-.14*(16452+1501+ei0+base));
+ const bc=Math.max(0,prog(ti,[[50363,.056],[100728,.077],[115648,.105],[140430,.1229],[190405,.147],[265545,.168],[1e12,.205]])-.056*(13216+ei0+base));
  const cpp=Math.max(0,Math.min(an,74600)-3500)*.0595+Math.max(0,Math.min(an,85000)-74600)*.04;
- const ei=Math.min(an,68900)*.0163,ded=S.ded*26;
- const net=S.manual!==''&&+S.manual>0?+S.manual*12:an-fed-bc-cpp-ei-ded;
- return{an,bi,gm:an/12,fed,bc,cpp,ei,ded,net:net/12,nb:net/26,tax:fed+bc+cpp+ei}}
+ const A=S.act||{},ov=k=>A[k]!==''&&A[k]!=null&&isFinite(A[k]),ei=ov('ei')?+A.ei*26:ei0,ded=S.ded*26;
+ const tx=ov('tax')?+A.tax*26:fed+bc,cp=ov('cpp')?+A.cpp*26:cpp,est=ov('tax')||ov('cpp')||ov('ei'),net=S.manual!==''&&+S.manual>0?+S.manual*12:an-tx-cp-ei-ded;
+ return{an,bi,gm:an/12,tx,fed,bc,cpp:cp,ei,ded,net:net/12,nb:net/26,tax:tx+cp+ei,est}}
 const P=()=>pay();
 function spent(){const o={};C.forEach(c=>o[c.k]=0);S.ex.filter(e=>e.d.startsWith(mo)).forEach(e=>o[e.c]+=e.a);return o}
 function budgets(p){const o={};for(const g in G)o[g]=p.net*S.pct[g]/100;return o}
@@ -96,6 +97,7 @@ function over(){
  <div class="card stat"><div class="l">Biweekly gross</div><div class="v">${m$(p.bi)}</div><div class="s">Net ≈ ${m$(p.nb)}</div></div>
  <div class="card stat"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
  <div class="card stat big"><div class="ic">${left<0?'⚠️':'💵'}</div><div class="tx"><div class="l">Left this month</div><div class="v ${left<0?'bad':'ok'}">${m$(left)}</div></div><div class="s used">${m$(tS)} used</div></div></div>
+ <div class="card"><h2>Where each paycheque goes</h2>${(()=>{const ps=[['Income tax',p.tx,'#5b6275'],['CPP',p.cpp,'#8a91a3'],['EI',p.ei,'#b3b8c6'],['Other deductions',p.ded,'#d6d9e2'],['Take-home',p.net*12,'var(--ac)']].filter(x=>x[1]>0),T=ps.reduce((a,x)=>a+x[1],0)||1;return`<div style="display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px">${ps.map(x=>`<i style="width:${x[1]/T*100}%;background:${x[2]}"></i>`).join('')}</div><div class="leg">${ps.map(x=>`<span><span class="dot" style="background:${x[2]}"></span>${x[0]} ${m$(x[1]/26)}`+'</span>').join('')}</div>`})()}<div class="sub" style="margin-top:8px">Per biweekly paycheque (gross ${m$(p.bi)}), based on ${p.est?'your pay stub amounts where entered, estimates for the rest':'estimates'}.</div></div>
  <div class="card"><h2>Envelopes</h2>`;
  for(const g in G){const b=gb[g];h+=`<div class="env"><div class="r"><b><span class="dot" style="background:${G[g].c}"></span>${G[g].n} · ${S.pct[g]}%</b><span class="${gs[g]>b?'bad':''}">${m$(gs[g])} / ${m$(b)}</span></div>${bar(gs[g],b,G[g].c)}`;
   if(g==='needs'){h+=`<div style="margin:8px 0 0 14px">`;C.filter(c=>c.g==='needs').forEach(c=>{h+=`<div class="env" style="margin:8px 0"><div class="r"><span class="sub">${c.n}</span><span class="sub ${sp[c.k]>S.b[c.k]?'bad':''}">${m$(sp[c.k])} / ${m$(S.b[c.k])}</span></div>${bar(sp[c.k],S.b[c.k],SH[c.k])}</div>`});h+=`</div>`;
@@ -118,7 +120,7 @@ function exp(){
  <div style="margin-top:10px"><button class="b g" id="fixed">＋ Log my fixed bills for this month</button></div></div>
  <div class="card"><h2>${mo} expenses · ${m$(t)}</h2>`;
  if(!list.length)h+=`<div class="sub">Nothing logged yet for this month.</div>`;
- list.forEach(e=>{const c=C.find(x=>x.k===e.c);h+=`<div class="row"><div><b>${esc(e.n)}</b><span class="chip" style="background:${G[c.g].c}">${c.n}</span><div class="sub">${e.d}</div></div><div><b>${m$(e.a)}</b> <button data-del="${e.id}" aria-label="Delete">✕</button></div></div>`});
+ list.forEach(e=>{const c=C.find(x=>x.k===e.c);h+=`<div class="row"><div><b>${esc(e.n)}</b><span class="chip" style="background:${G[c.g].c}">${c.n}</span><div class="sub">${e.d}</div></div><div><b>${m$(e.a)}</b> <button data-del="${e.id}" aria-label="Delete">${IX}</button></div></div>`});
  return h+`</div>`}
 function set(){
  const p=P();
@@ -128,9 +130,10 @@ function set(){
  <div><label for="sd">Other deductions / paycheque ($)</label><input id="sd" type="number" step="0.01" value="${S.ded}"></div>
  <div><label for="sm">Actual monthly take-home (optional)</label><input id="sm" type="number" step="0.01" value="${S.manual}" placeholder="auto"></div></div>
  <div class="sub" style="margin-top:8px">Check the current UBC salary grid for your exact rate. Put pension and benefit deductions in “other deductions”. If you know your real take-home from a pay stub, enter it above to override the estimate.</div>
+ <div style="margin-top:14px"><b style="font-size:14px">From your pay stub (optional)</b><div class="sub" style="margin-bottom:8px">Enter what is deducted per biweekly paycheque to replace the estimates with exact numbers.</div><div class="f"><div><label for="at">Income tax ($)</label><input id="at" data-act="tax" type="number" step="0.01" value="${(S.act||{}).tax??''}" placeholder="auto"></div><div><label for="ac">CPP incl. CPP2 ($)</label><input id="ac" data-act="cpp" type="number" step="0.01" value="${(S.act||{}).cpp??''}" placeholder="auto"></div><div><label for="ae">EI ($)</label><input id="ae" data-act="ei" type="number" step="0.01" value="${(S.act||{}).ei??''}" placeholder="auto"></div></div></div>
  <div class="tw"><table style="width:100%;margin-top:10px;font-size:14px;border-collapse:collapse">
- ${[['Annual gross',p.an],['Federal tax (est.)',p.fed],['BC tax (est.)',p.bc],['CPP',p.cpp],['EI',p.ei],['Other deductions',p.ded],['Take-home / year',p.net*12],['Take-home / month',p.net],['Take-home / biweekly',p.nb]].map(r=>`<tr><td style="padding:4px 0;color:var(--mu)">${r[0]}</td><td style="text-align:right">${m$(r[1])}</td></tr>`).join('')}</table></div>
- <div class="sub">Estimate using approximate 2026 federal and BC rates, so treat it as a guide.</div></div>
+ <tr style="font-size:12px;color:var(--mu)"><th></th><th style="text-align:right;font-weight:600">Biweekly</th><th style="text-align:right;font-weight:600">Monthly</th><th style="text-align:right;font-weight:600">Yearly</th></tr>${[['Gross pay',p.an],['Income tax (federal + BC)',p.tx],['CPP',p.cpp],['EI',p.ei],['Other deductions',p.ded],['Take-home',p.net*12]].map((r,i)=>`<tr style="${i===5?'font-weight:700;border-top:1px solid var(--bd)':''}"><td style="padding:5px 0;color:var(--mu)">${r[0]}</td><td style="text-align:right">${m$(r[1]/26)}</td><td style="text-align:right">${m$(r[1]/12)}</td><td style="text-align:right">${m$(r[1])}</td></tr>`).join('')}</table></div>
+ <div class="sub">Estimated with 2026 federal and BC tax rates, plus the 2026 CPP and EI limits. Payroll can differ by a few dollars, so enter your pay stub amounts above for exact figures.</div></div>
  <div class="card"><h2>Budget split (%)</h2><div class="f">${Object.keys(G).map(g=>`<div><label for="p${g}">${G[g].n}</label><input id="p${g}" data-pct="${g}" type="number" value="${S.pct[g]}"></div>`).join('')}</div>
  ${Object.values(S.pct).reduce((a,b)=>a+ +b,0)!==100?`<div class="warn">Your percentages add up to ${Object.values(S.pct).reduce((a,b)=>a+ +b,0)}%, not 100%.</div>`:''}</div>
  <div class="card"><h2>Needs envelopes (monthly $)</h2><div class="f">${C.filter(c=>c.g==='needs').map(c=>`<div><label for="b${c.k}">${c.n}</label><input id="b${c.k}" data-b="${c.k}" type="number" step="0.01" value="${S.b[c.k]}"></div>`).join('')}</div></div>
@@ -151,6 +154,7 @@ function bind(){
  $$('[data-del]').forEach(b=>b.onclick=()=>{S.ex=S.ex.filter(e=>e.id!=b.dataset.del);save();render()});
  const mp={sw:'wage',sh:'hours',sd:'ded',sm:'manual'};
  for(const id in mp){const el=$('#'+id);if(el)el.onchange=()=>{S[mp[id]]=id==='sm'&&el.value===''?'':+el.value;save();render()}}
+ $$('[data-act]').forEach(el=>el.onchange=()=>{S.act={...(S.act||{}),[el.dataset.act]:el.value===''?'':+el.value};save();render()});
  $$('[data-pct]').forEach(el=>el.onchange=()=>{S.pct[el.dataset.pct]=+el.value;save();render()});
  $$('[data-b]').forEach(el=>el.onchange=()=>{S.b[el.dataset.b]=+el.value;save();render()});
  const r=$('#reset');if(r)r.onclick=()=>{if(confirm('Erase all your data?')){S=JSON.parse(JSON.stringify(DEF));save();render()}}}
@@ -163,14 +167,15 @@ function calv(){
  for(let d=1;d<=n;d++){const k=mo+'-'+String(d).padStart(2,'0'),a=tot[k]||0;
   c+=`<button class="cd${k===t?' now':''}${k===selD?' pick':''}" data-cd="${k}" style="${a?`background:color-mix(in srgb,var(--ac) ${Math.round(12+50*a/mx)}%,var(--card))`:''}"><b>${d}</b><span>${a?sh(a):''}</span></button>`}
  let h=`<div class="grid" style="margin-bottom:14px"><div class="card stat"><div class="l">Spent this month</div><div class="v">${m$(sum)}</div></div><div class="card stat"><div class="l">Daily average</div><div class="v">${m$(sum/days)}</div></div><div class="card stat"><div class="l">Biggest day</div><div class="v">${top?m$(top[1]):'$0.00'}</div><div class="s">${top?top[0]:'No spending yet'}</div></div></div>
- <div class="card"><div class="ch"><button data-cnav="-1" aria-label="Previous month">‹</button><h2 style="margin:0">${mlabel()}</h2><button data-cnav="1" aria-label="Next month">›</button></div><div class="cw">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg l">${c}</div><div class="sub" style="margin-top:8px">Each day shows what you spent. Darker blue means more spending. Today is outlined.</div></div>`;
+ <div class="card"><div class="ch"><button data-cnav="-1" aria-label="Previous month">${IL}</button><h2 style="margin:0">${mlabel()}</h2><button data-cnav="1" aria-label="Next month">${IR}</button></div><div class="cw">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg l">${c}</div><div class="sub" style="margin-top:8px">Each day shows what you spent. Darker blue means more spending. Today is outlined.</div></div>`;
  if(selD&&selD.startsWith(mo)){const L=S.ex.filter(e=>e.d===selD),dt=new Date(y,m-1,+selD.slice(8)).toLocaleDateString('en-CA',{weekday:'long',month:'short',day:'numeric'});
   h+=`<div class="card"><h2>${dt} · ${m$(L.reduce((a,e)=>a+e.a,0))}</h2>`;
   if(!L.length)h+=`<div class="sub">No expenses on this day.</div>`;
-  L.forEach(e=>{const cc=C.find(x=>x.k===e.c);h+=`<div class="row"><div><b>${esc(e.n)}</b><span class="chip" style="background:${G[cc.g].c}">${cc.n}</span></div><div><b>${m$(e.a)}</b> <button data-del="${e.id}" aria-label="Delete">✕</button></div></div>`});
+  L.forEach(e=>{const cc=C.find(x=>x.k===e.c);h+=`<div class="row"><div><b>${esc(e.n)}</b><span class="chip" style="background:${G[cc.g].c}">${cc.n}</span></div><div><b>${m$(e.a)}</b> <button data-del="${e.id}" aria-label="Delete">${IX}</button></div></div>`});
   h+=`<div style="margin-top:10px"><button class="b" data-addday>Add expense on this day</button></div></div>`}
  else h+=`<div class="card sub">Tap a day to see its expenses.</div>`;
  return h}
+const IL='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',IR='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',IX='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function mlabel(){const[y,m]=mo.split('-');return MN[+m-1]+' '+y}
 function closeCal(){$('#cal').classList.add('hide')}
@@ -178,7 +183,7 @@ function cal(){
  const[y,m]=mo.split('-').map(Number),f=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),t=tdy(),has=new Set(S.ex.map(e=>e.d));
  let c='';for(let i=0;i<f;i++)c+='<span></span>';
  for(let d=1;d<=n;d++){const k=mo+'-'+String(d).padStart(2,'0');c+=`<button data-day="${k}" class="d${k===t?' today':''}${k===selD?' sel':''}">${d}${has.has(k)?'<i></i>':''}</button>`}
- $('#cal').innerHTML=`<div class="ch"><button data-nav="-1" aria-label="Previous month">‹</button><b>${mlabel()}</b><button data-nav="1" aria-label="Next month">›</button></div><div class="cw">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${c}</div><button class="b g" data-today style="margin-top:8px">Today</button><div class="sub" style="margin-top:6px">Dots mark days with expenses. Pick a day to set the date for new expenses.</div>`;
+ $('#cal').innerHTML=`<div class="ch"><button data-nav="-1" aria-label="Previous month">${IL}</button><b>${mlabel()}</b><button data-nav="1" aria-label="Next month">${IR}</button></div><div class="cw">${['S','M','T','W','T','F','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cg">${c}</div><button class="b g" data-today style="margin-top:8px">Today</button><div class="sub" style="margin-top:6px">Dots mark days with expenses. Pick a day to set the date for new expenses.</div>`;
  $$('#cal [data-nav]').forEach(b=>b.onclick=()=>{const d=new Date(y,m-1+ +b.dataset.nav,1);mo=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');render();cal()});
  $$('#cal [data-day]').forEach(b=>b.onclick=()=>{selD=b.dataset.day;mo=selD.slice(0,7);closeCal();render()});
  $('#cal [data-today]').onclick=()=>{selD=t;mo=t.slice(0,7);closeCal();render()}}
