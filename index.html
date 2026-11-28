@@ -293,7 +293,13 @@ label{font-size:12px;font-weight:600;color:var(--mu);display:block;margin-bottom
   }
 }
 
+html,body{overscroll-behavior-x:none}
+@keyframes slL{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slR{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+#app.slL{animation:slL .22s ease}#app.slR{animation:slR .22s ease}
+@media(prefers-reduced-motion:reduce){#app.slL,#app.slR{animation:none}}
 @media(max-width:560px){
+  .stat-monthly{display:none}
   .w{padding:14px 14px 24px}
   .big{grid-column:1/-1;padding:18px}
   .big .ic{font-size:42px}
@@ -403,7 +409,7 @@ function over(){
  let h=`<div class="grid" style="margin-bottom:14px">
  <div class="card stat stat-saved"><div class="l">Total saved</div><div class="v">${m$(totSav)}</div><div class="s">${m$(addedThisMo)} added this month</div></div>
  <div class="card stat"><div class="l">Biweekly gross</div><div class="v">${m$(p.bi)}</div><div class="s">Net ≈ ${m$(p.nb)}</div></div>
- <div class="card stat"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
+ <div class="card stat stat-monthly"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
  <div class="card stat big"><div class="ic">${left<0?'⚠️':'💵'}</div><div class="tx"><div class="l">Left this month</div><div class="v ${left<0?'bad':'ok'}">${m$(left)}</div></div><div class="s used">${m$(tS)} used</div></div></div>
  <div class="card"><h2>Where each paycheque goes</h2>${(()=>{const ps=[['Income tax',p.tx,'#5b6275'],['CPP',p.cpp,'#f97316'],['EI',p.ei,'#eab308'],['Other deductions',p.ded,'#d6d9e2'],['Take-home',p.net*12,'#10b981']].filter(x=>x[1]>0),T=ps.reduce((a,x)=>a+x[1],0)||1;return`<div style="display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px">${ps.map(x=>`<i style="width:${x[1]/T*100}%;background:${x[2]}"></i>`).join('')}</div><div class="leg">${ps.map(x=>`<span><span class="dot" style="background:${x[2]}"></span>${x[0]} ${m$(x[1]/26)}`+'</span>').join('')}</div>`})()}<div class="sub" style="margin-top:8px">Per biweekly paycheque (gross ${m$(p.bi)}), based on ${p.est?'your pay stub amounts where entered, estimates for the rest':'estimates'}.</div></div>
  <div class="card"><h2>Envelopes</h2>`;
@@ -451,7 +457,7 @@ function set(){
  return h}
 function render(){
  $('#tabs').innerHTML=[['over','Overview'],['exp','Expenses'],['cal','Calendar']].map(t=>`<button class="${tab===t[0]?'on':''}" data-t="${t[0]}">${t[1]}</button>`).join('');
- $('#app').innerHTML=tab==='over'?over():tab==='exp'?exp():tab==='cal'?calv():set();$('#mo').innerHTML=`<span>${mlabel()}</span><span>▾</span>`;$('#gear').classList.toggle('on',tab==='set');bind()}
+ $('#app').innerHTML=tab==='over'?over():tab==='exp'?exp():tab==='cal'?calv():set();$('#mo').innerHTML=`<span>${mlabel()}</span><span>▾</span>`;$('#gear').classList.toggle('on',tab==='set');bind();if(slide){const a=$('#app');a.classList.remove('slL','slR');void a.offsetWidth;a.classList.add(slide);slide=''}}
 function bind(){
  $$('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
  $('#gear').onclick=()=>{tab=tab==='set'?'over':'set';render()};
@@ -506,6 +512,17 @@ function theme(t){const d=t==='dark'||(!t&&matchMedia('(prefers-color-scheme: da
 let TH=null;try{TH=localStorage.getItem('envtheme')}catch(e){}
 theme(TH);
 $('#th').onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('envtheme',n)}catch(e){}theme(n)};
+/* swipe between Overview / Expenses / Calendar: touch, trackpad and arrow keys */
+const TABS=['over','exp','cal'];let slide='';
+function go(dir){if(tab==='set')return;const i=TABS.indexOf(tab),j=Math.max(0,Math.min(TABS.length-1,i+dir));if(i===j)return;tab=TABS[j];slide=dir>0?'slL':'slR';render()}
+const calOpen=()=>!$('#cal').classList.contains('hide'),noSwipe='input,select,textarea,.tw,#cal';
+(function(){let x0=0,y0=0,t0=0,ok=false;
+ addEventListener('touchstart',e=>{ok=false;if(e.touches.length!==1||calOpen()||(e.target.closest&&e.target.closest(noSwipe)))return;const t=e.touches[0];if(t.clientX<20||t.clientX>innerWidth-20)return;x0=t.clientX;y0=t.clientY;t0=Date.now();ok=true},{passive:true});
+ addEventListener('touchend',e=>{if(!ok)return;ok=false;const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Date.now()-t0<700&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)go(dx<0?1:-1)},{passive:true});
+ let acc=0,lock=0,wt;
+ addEventListener('wheel',e=>{if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||calOpen()||(e.target.closest&&e.target.closest(noSwipe)))return;const now=Date.now();if(now<lock)return;acc+=e.deltaX;clearTimeout(wt);wt=setTimeout(()=>acc=0,160);if(Math.abs(acc)>90){go(acc>0?1:-1);acc=0;lock=now+550}},{passive:true});
+ addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea,[contenteditable]'))return;if(e.key==='ArrowRight')go(1);else if(e.key==='ArrowLeft')go(-1)});
+})();
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js?v=8").catch(()=>{});
 </script></body></html>
