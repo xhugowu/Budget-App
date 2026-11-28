@@ -294,7 +294,6 @@ label{font-size:12px;font-weight:600;color:var(--mu);display:block;margin-bottom
   .big{grid-column:1/-1;padding:18px}
   .big .ic{font-size:42px}
   .big .v{font-size:34px}
-  .hourly-stat{display:none}
 
   /* Header layout: Title/Logo on top, Month Picker + Theme + Settings cleanly below */
   .top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px}
@@ -359,9 +358,9 @@ label{font-size:12px;font-weight:600;color:var(--mu);display:block;margin-bottom
 const G={needs:{n:'Needs',c:'#4f7cff'},wants:{n:'Wants',c:'#f59e0b'},savings:{n:'Savings',c:'#10b981'},inv:{n:'Investments',c:'#a855f7'}};
 const C=[{k:'rent',n:'Rent',g:'needs',fx:1},{k:'groc',n:'Groceries',g:'needs'},{k:'trans',n:'Transportation',g:'needs',fx:1},{k:'phone',n:'Phone bill',g:'needs',fx:1},{k:'other',n:'Other essentials',g:'needs'},{k:'family',n:'Family',g:'needs',fx:1},{k:'wants',n:'Wants',g:'wants'},{k:'savings',n:'Savings',g:'savings'},{k:'inv',n:'Investments',g:'inv'}];
 const SH={needs:'#4f7cff',rent:'#4f7cff',groc:'#6f93ff',trans:'#3a63d8',phone:'#8aa8ff',other:'#2f4fb0',family:'#9db6ff'};
-const DEF={wage:30,hours:35,ded:0,manual:'',act:{tax:'',cpp:'',ei:''},pct:{needs:60,wants:15,savings:10,inv:15},b:{rent:800,groc:280,trans:120,phone:35,other:100,family:1000},ex:[]};
+const DEF={wage:30,hours:35,ded:0,manual:'',act:{tax:'',cpp:'',ei:''},pct:{needs:60,wants:15,savings:10,inv:15},b:{rent:800,groc:280,trans:120,phone:35,other:100,family:1000},ex:[],startSaved:0,needsOpen:true};
 let S=load(),tab='over',selD=null,tdy=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},mo=tdy().slice(0,7);
-function load(){try{const d=JSON.parse(localStorage.getItem('envbudget')||'null');if(d)return{...DEF,...d,pct:{...DEF.pct,...d.pct},b:{...DEF.b,...d.b}}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
+function load(){try{const d=JSON.parse(localStorage.getItem('envbudget')||'null');if(d)return{...DEF,...d,pct:{...DEF.pct,...d.pct},b:{...DEF.b,...d.b},act:{...DEF.act,...(d.act||{})}}}catch(e){}return JSON.parse(JSON.stringify(DEF))}
 function save(){try{localStorage.setItem('envbudget',JSON.stringify(S))}catch(e){}}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const m$=n=>(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -378,6 +377,7 @@ function pay(){
  return{an,bi,gm:an/12,tx,fed,bc,cpp:cp,ei,ded,net:net/12,nb:net/26,tax:tx+cp+ei,est}}
 const P=()=>pay();
 function spent(){const o={};C.forEach(c=>o[c.k]=0);S.ex.filter(e=>e.d.startsWith(mo)).forEach(e=>o[e.c]+=e.a);return o}
+function totalSaved(){const added=S.ex.filter(e=>e.c==='savings'||e.c==='inv').reduce((a,e)=>a+e.a,0);return (S.startSaved||0)+added}
 function budgets(p){const o={};for(const g in G)o[g]=p.net*S.pct[g]/100;return o}
 function catBudget(k,g,gb){return g==='needs'?S.b[k]:gb[k]}
 function bar(sp,bu,col){const r=bu>0?sp/bu:(sp>0?2:0);return`<div class="bar"><i style="width:${Math.min(100,r*100)}%;background:${r>1?'var(--bad)':col}"></i></div>`}
@@ -395,17 +395,19 @@ function over(){
  const gs={};for(const g in G)gs[g]=C.filter(c=>c.g===g).reduce((a,c)=>a+sp[c.k],0);
  const tS=Object.values(gs).reduce((a,b)=>a+b,0),left=p.net-tS;
  const alloc=C.filter(c=>c.g==='needs').reduce((a,c)=>a+S.b[c.k],0);
+ const totSav=totalSaved(), addedSav=S.ex.filter(e=>e.c==='savings'||e.c==='inv').reduce((a,e)=>a+e.a,0);
  let h=`<div class="grid" style="margin-bottom:14px">
- <div class="card stat hourly-stat"><div class="l">Hourly</div><div class="v">${m$(S.wage)}</div><div class="s">${S.hours} hrs/week</div></div>
+ <div class="card stat"><div class="l">Total saved</div><div class="v ok">${m$(totSav)}</div><div class="s">${S.startSaved?`Start ${m$(S.startSaved)} + added ${m$(addedSav)}`:'From savings & investments'}</div></div>
  <div class="card stat"><div class="l">Biweekly gross</div><div class="v">${m$(p.bi)}</div><div class="s">Net ≈ ${m$(p.nb)}</div></div>
  <div class="card stat"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
  <div class="card stat big"><div class="ic">${left<0?'⚠️':'💵'}</div><div class="tx"><div class="l">Left this month</div><div class="v ${left<0?'bad':'ok'}">${m$(left)}</div></div><div class="s used">${m$(tS)} used</div></div></div>
  <div class="card"><h2>Where each paycheque goes</h2>${(()=>{const ps=[['Income tax',p.tx,'#5b6275'],['CPP',p.cpp,'#f97316'],['EI',p.ei,'#eab308'],['Other deductions',p.ded,'#d6d9e2'],['Take-home',p.net*12,'#10b981']].filter(x=>x[1]>0),T=ps.reduce((a,x)=>a+x[1],0)||1;return`<div style="display:flex;height:14px;border-radius:8px;overflow:hidden;gap:2px">${ps.map(x=>`<i style="width:${x[1]/T*100}%;background:${x[2]}"></i>`).join('')}</div><div class="leg">${ps.map(x=>`<span><span class="dot" style="background:${x[2]}"></span>${x[0]} ${m$(x[1]/26)}`+'</span>').join('')}</div>`})()}<div class="sub" style="margin-top:8px">Per biweekly paycheque (gross ${m$(p.bi)}), based on ${p.est?'your pay stub amounts where entered, estimates for the rest':'estimates'}.</div></div>
  <div class="card"><h2>Envelopes</h2>`;
  for(const g in G){const b=gb[g];h+=`<div class="env"><div class="r"><b><span class="dot" style="background:${G[g].c}"></span>${G[g].n} · ${S.pct[g]}%</b><span class="${gs[g]>b?'bad':''}">${m$(gs[g])} / ${m$(b)}</span></div>${bar(gs[g],b,G[g].c)}`;
-  if(g==='needs'){h+=`<div style="margin:8px 0 0 14px">`;C.filter(c=>c.g==='needs').forEach(c=>{h+=`<div class="env" style="margin:8px 0"><div class="r"><span class="sub">${c.n}</span><span class="sub ${sp[c.k]>S.b[c.k]?'bad':''}">${m$(sp[c.k])} / ${m$(S.b[c.k])}</span></div>${bar(sp[c.k],S.b[c.k],SH[c.k])}</div>`});h+=`</div>`;
-   if(alloc>b)h+=`<div class="warn">Your need items add up to ${m$(alloc)}, which is ${m$(alloc-b)} more than your Needs envelope (${m$(b)}). Adjust in Settings.</div>`;
-   else h+=`<div class="sub" style="margin-top:6px">Unassigned inside Needs: ${m$(b-alloc)}</div>`}
+  if(g==='needs'){h+=`<button type="button" id="toggle-needs" class="sub" style="display:block;margin:8px 0 0 0;padding:0;border:0;background:none;color:var(--ac);cursor:pointer;font:inherit;font-weight:600">${S.needsOpen?'Hide breakdown ▲':'Show breakdown ▼'}</button>`;
+   if(S.needsOpen){h+=`<div style="margin:8px 0 0 14px">`;C.filter(c=>c.g==='needs').forEach(c=>{h+=`<div class="env" style="margin:8px 0"><div class="r"><span class="sub">${c.n}</span><span class="sub ${sp[c.k]>S.b[c.k]?'bad':''}">${m$(sp[c.k])} / ${m$(S.b[c.k])}</span></div>${bar(sp[c.k],S.b[c.k],SH[c.k])}</div>`});h+=`</div>`;
+    if(alloc>b)h+=`<div class="warn">Your need items add up to ${m$(alloc)}, which is ${m$(alloc-b)} more than your Needs envelope (${m$(b)}). Adjust in Settings.</div>`;
+    else h+=`<div class="sub" style="margin-top:6px">Unassigned inside Needs: ${m$(b-alloc)}</div>`}}
   h+=`</div>`}
  h+=`</div><div class="grid2"><div class="card"><h2>Where your money went</h2>${donut(Object.keys(G).map(g=>({v:gs[g],c:G[g].c})),tS,'this month')}<div class="leg">${Object.keys(G).map(g=>`<span><span class="dot" style="background:${G[g].c}"></span>${G[g].n} ${tS>0?Math.round(gs[g]/tS*100):0}%</span>`).join('')}</div></div>
  <div class="card"><h2>Budget vs. spent</h2>${bars(Object.keys(G).map(g=>({n:G[g].n,b:gb[g],s:gs[g],c:G[g].c})))}</div></div>
@@ -439,6 +441,7 @@ function set(){
  <div class="sub">Estimated with 2026 federal and BC tax rates, plus the 2026 CPP and EI limits. Payroll can differ by a few dollars, so enter your pay stub amounts above for exact figures.</div></div>
  <div class="card"><h2>Budget split (%)</h2><div class="f">${Object.keys(G).map(g=>`<div><label for="p${g}">${G[g].n}</label><input id="p${g}" data-pct="${g}" type="number" value="${S.pct[g]}"></div>`).join('')}</div>
  ${Object.values(S.pct).reduce((a,b)=>a+ +b,0)!==100?`<div class="warn">Your percentages add up to ${Object.values(S.pct).reduce((a,b)=>a+ +b,0)}%, not 100%.</div>`:''}</div>
+ <div class="card"><h2>Starting savings & investments</h2><div class="f"><div><label for="ss">Already have saved ($)</label><input id="ss" type="number" step="0.01" min="0" value="${S.startSaved||0}" placeholder="0.00"></div></div><div class="sub" style="margin-top:8px">This is your current total in savings and investments. Total saved on the Overview adds everything you log to the Savings or Investments envelopes on top of this amount.</div></div>
  <div class="card"><h2>Needs envelopes (monthly $)</h2><div class="f">${C.filter(c=>c.g==='needs').map(c=>`<div><label for="b${c.k}">${c.n}</label><input id="b${c.k}" data-b="${c.k}" type="number" step="0.01" value="${S.b[c.k]}"></div>`).join('')}</div></div>
  <div class="card"><button class="b g" id="reset">Reset all data</button></div>`;
  return h}
@@ -457,9 +460,11 @@ function bind(){
  $$('[data-del]').forEach(b=>b.onclick=()=>{S.ex=S.ex.filter(e=>e.id!=b.dataset.del);save();render()});
  const mp={sw:'wage',sh:'hours',sd:'ded',sm:'manual'};
  for(const id in mp){const el=$('#'+id);if(el)el.onchange=()=>{S[mp[id]]=id==='sm'&&el.value===''?'':+el.value;save();render()}}
+ const ss=$('#ss');if(ss)ss.onchange=()=>{S.startSaved=+ss.value||0;save();render()};
  $$('[data-act]').forEach(el=>el.onchange=()=>{S.act={...(S.act||{}),[el.dataset.act]:el.value===''?'':+el.value};save();render()});
  $$('[data-pct]').forEach(el=>el.onchange=()=>{S.pct[el.dataset.pct]=+el.value;save();render()});
  $$('[data-b]').forEach(el=>el.onchange=()=>{S.b[el.dataset.b]=+el.value;save();render()});
+ const tn=$('#toggle-needs');if(tn)tn.onclick=()=>{S.needsOpen=!S.needsOpen;save();render()};
  const r=$('#reset');if(r)r.onclick=()=>{if(confirm('Erase all your data?')){S=JSON.parse(JSON.stringify(DEF));save();render()}}}
 function calv(){
  const[y,m]=mo.split('-').map(Number),f=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate(),t=tdy(),tot={};
