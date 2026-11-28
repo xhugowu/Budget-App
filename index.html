@@ -110,6 +110,10 @@ h2{font-size:16px;font-weight:700;margin:0 0 12px;letter-spacing:-0.01em}
 .stat .l{color:var(--mu);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
 .stat .v{font-size:22px;font-weight:750;letter-spacing:-0.01em}
 .stat .s{color:var(--mu);font-size:12px;margin-top:2px}
+.stat-saved{text-align:center;background:color-mix(in srgb,#10b981 9%,var(--card));border-color:color-mix(in srgb,#10b981 28%,var(--bd));box-shadow:0 2px 12px color-mix(in srgb,#10b981 12%,transparent)}
+.stat-saved .l{color:color-mix(in srgb,#10b981 70%,var(--mu))}
+.stat-saved .v{color:#10b981;font-size:24px}
+.stat-saved .s{color:color-mix(in srgb,#10b981 55%,var(--mu))}
 
 /* Envelopes & Bars */
 .env{margin:13px 0}
@@ -395,9 +399,9 @@ function over(){
  const gs={};for(const g in G)gs[g]=C.filter(c=>c.g===g).reduce((a,c)=>a+sp[c.k],0);
  const tS=Object.values(gs).reduce((a,b)=>a+b,0),left=p.net-tS;
  const alloc=C.filter(c=>c.g==='needs').reduce((a,c)=>a+S.b[c.k],0);
- const totSav=totalSaved(), addedSav=S.ex.filter(e=>e.c==='savings'||e.c==='inv').reduce((a,e)=>a+e.a,0);
+ const totSav=totalSaved(), addedThisMo=(sp.savings||0)+(sp.inv||0);
  let h=`<div class="grid" style="margin-bottom:14px">
- <div class="card stat"><div class="l">Total saved</div><div class="v ok">${m$(totSav)}</div><div class="s">${S.startSaved?`Start ${m$(S.startSaved)} + added ${m$(addedSav)}`:'From savings & investments'}</div></div>
+ <div class="card stat stat-saved"><div class="l">Total saved</div><div class="v">${m$(totSav)}</div><div class="s">${m$(addedThisMo)} added this month</div></div>
  <div class="card stat"><div class="l">Biweekly gross</div><div class="v">${m$(p.bi)}</div><div class="s">Net ≈ ${m$(p.nb)}</div></div>
  <div class="card stat"><div class="l">Monthly gross</div><div class="v">${m$(p.gm)}</div><div class="s">Take-home ≈ ${m$(p.net)}</div></div>
  <div class="card stat big"><div class="ic">${left<0?'⚠️':'💵'}</div><div class="tx"><div class="l">Left this month</div><div class="v ${left<0?'bad':'ok'}">${m$(left)}</div></div><div class="s used">${m$(tS)} used</div></div></div>
